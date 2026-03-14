@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package user;
+
+// User Service - Manage user data
+service UserService {
+    // Create a new user
+    rpc CreateUser(CreateUserRequest) returns (UserResponse);
+    // Get user by ID
+    rpc GetUser(GetUserRequest) returns (UserResponse);
+    // List all users
+    rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+}
+
+message User {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string created_at = 4;
+}
+
+message CreateUserRequest {
+    string name = 1;
+    string email = 2;
+}
+
+message GetUserRequest {
+    string id = 1;
+}
+
+message ListUsersRequest {}
+
+message UserResponse {
+    User user = 1;
+    bool success = 2;
+    string message = 3;
+}
+
+message ListUsersResponse {
+    repeated User users = 1;
+}
